@@ -96,7 +96,7 @@ for (const button of document.querySelectorAll('.clip')) {
 }
 
 function revealSection() {
-  if (location.hash === '#testing') el('testing').open = true
+  if (location.hash === '#testing' || location.hash === '#stash') el(location.hash.slice(1)).open = true
 }
 document.querySelector('[href="#testing"]').onclick = () => {
   el('testing').open = true

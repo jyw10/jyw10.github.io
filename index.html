@@ -53,7 +53,7 @@
       <section class="hero" aria-labelledby="name">
         <div class="copy">
           <a href="#results" class="version"
-            ><span class="dot"></span> v6.3.0 <span class="sep"></span> Latest release
+            ><span class="dot"></span> v6.4.0 <span class="sep"></span> Latest release
             <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow" /></svg
           ></a>
           <h1 id="name">Void</h1>
@@ -126,7 +126,7 @@
       <section class="block" id="download">
         <div class="heading">
           <div>
-            <span class="eyebrow">Latest release · 6.3.0</span>
+            <span class="eyebrow">Latest release · 6.4.0</span>
             <h2>Download Void</h2>
           </div>
           <a class="textlink" href="#results"
@@ -143,15 +143,15 @@
             <a
               download
               class="binary"
-              href="downloads/6.3.0/void-windows-x86-64-v2.exe"
-              aria-label="Download Void 6.3.0 for Windows"
+              href="downloads/6.4.0/void-windows-x86-64-v2.exe"
+              aria-label="Download Void 6.4.0 for Windows"
               ><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#windows" /></svg
               ><span><strong>Windows</strong><small>x86-64-v2 · EXE</small></span
               ><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#download" /></svg
             ></a>
             <button
               class="textlink clip"
-              data-copy="3b00fb7c9fcbc6b1a99245e41036c8c04612069404fee5ccb2e4b991957cd795"
+              data-copy="9fd34df83560101d27ef53c59357004e1df675a3bbc06bdb168979eb3bf8e14d"
               aria-label="Copy SHA-256 for Windows"
             >
               <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#copy" /></svg>Copy SHA-256
@@ -161,15 +161,15 @@
             <a
               download
               class="binary"
-              href="downloads/6.3.0/void-linux-x86-64-v2"
-              aria-label="Download Void 6.3.0 for Linux"
+              href="downloads/6.4.0/void-linux-x86-64-v2"
+              aria-label="Download Void 6.4.0 for Linux"
               ><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#linux" /></svg
               ><span><strong>Linux</strong><small>x86-64-v2 · ELF</small></span
               ><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#download" /></svg
             ></a>
             <button
               class="textlink clip"
-              data-copy="0a1bc5150f2db67708e9a6906a338dffbb7749131953d47c814c9be98d9799d0"
+              data-copy="3134b4cf08bc3644ecd6e49a6bfa9ad51875d40a6708792c1342dd3d7e33aaec"
               aria-label="Copy SHA-256 for Linux"
             >
               <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#copy" /></svg>Copy SHA-256
@@ -199,7 +199,8 @@
             and a draw scores half a point.
           </p>
           <p class="explain">
-            The latest match ended with 296 wins, 403 draws and 245 losses for Void 6.3.0.
+            Void 6.4.0 finds replies to check directly. Against 6.3.0 it won 230 games, drew 403 and lost
+            183.
           </p>
           <a class="textlink" href="#testing"
             >How the matches work
@@ -220,6 +221,12 @@
               </tr>
             </thead>
             <tbody>
+              <tr>
+                <td>6.4.0</td>
+                <td>6.3.0</td>
+                <td>816</td>
+                <td>52.88%</td>
+              </tr>
               <tr>
                 <td>6.3.0</td>
                 <td>6.2.0</td>
@@ -304,8 +311,20 @@ go depth 12</code></pre>
               the number of pieces left on the board.
             </p>
             <p>
-              For version 6.3.0, training drew on 19 batches of self-play. Separate sets of whole games
-              helped select and check the new weights.
+              Versions 6.3.0 and 6.4.0 use the same network, trained on 19 batches of self-play. Separate
+              sets of whole games helped select and check the new weights.
+            </p>
+          </details>
+          <details id="stash">
+            <summary>How did Void perform against Stash?</summary>
+            <p>
+              Void 6.2.0 scored 53.10% against Stash v34.0 in a separate 2,000-game match. It won 794,
+              drew 536 and lost 670. Each engine played both colors from 1,000 openings with 3 seconds
+              per game plus 0.05 seconds per move.
+            </p>
+            <p>
+              The paired interval was 51.21% to 54.99%. The match plan required its lower end to exceed
+              50%. These results apply to the two versions and time control tested.
             </p>
           </details>
           <details id="testing">

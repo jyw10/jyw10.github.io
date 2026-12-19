@@ -1,7 +1,7 @@
-// One local Void 6.3.0 engine per worker. No server calls during play.
+// One local Void 6.4.0 engine per worker. No server calls during play.
 export async function createVoid() {
   const response = await fetch(new URL("./void.wasm", import.meta.url));
-  if (!response.ok) throw new Error("Could not load Void 6.3.0");
+  if (!response.ok) throw new Error("Could not load Void 6.4.0");
   const bytes = await response.arrayBuffer();
   const failure = () => { throw new Error("Void engine error"); };
   const { instance } = await WebAssembly.instantiate(bytes, {
