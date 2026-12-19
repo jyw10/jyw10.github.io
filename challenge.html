@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Guess the move — Void Chess</title>
+    <meta
+      name="description"
+      content="Step through six turning points in a real Void game. Pick White’s next move on the board, ask for a hint or reveal the continuation."
+    />
+    <meta name="theme-color" content="#101014" />
+    <meta property="og:title" content="Guess the move — Void Chess" />
+    <meta
+      property="og:description"
+      content="Step through six turning points in a real Void game. Pick White’s next move on the board, ask for a hint or reveal the continuation."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://jyw10.github.io/challenge.html" />
+    <link rel="canonical" href="https://jyw10.github.io/challenge.html" />
+    <link rel="icon" href="assets/void.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="assets/site.css" />
+    <link rel="stylesheet" href="assets/play.css" />
+    <script type="module" src="assets/challenge.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="mast">
+      <div class="wrap top">
+        <a class="brand" href="./" aria-label="Void home"
+          ><img src="assets/void.svg" width="39" height="39" alt="" />Void</a
+        >
+        <nav aria-label="Main" class="navigation" id="nav">
+          <a href="./">Overview</a>
+          <a href="play.html">Play</a>
+          <a href="challenge.html" aria-current="page">Challenge</a>
+          <a href="./#download">Download</a>
+          <a href="./#guide">Inside Void</a>
+        </nav>
+        <a class="git" aria-label="Website on GitHub" href="https://github.com/jyw10/jyw10.github.io"
+          ><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#github" /></svg>GitHub
+          <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#out" /></svg
+        ></a>
+        <button
+          class="nav-toggle"
+          aria-expanded="false"
+          aria-controls="nav"
+          aria-label="Toggle navigation"
+        >
+          <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#menu" /></svg>
+        </button>
+      </div>
+    </header>
+    <main class="wrap" id="main">
+      <div class="arena puzzle">
+        <div class="tabletop">
+          <div class="player">
+            <i class="stone dark"></i><strong>Void 6.2.0</strong><span>Black</span>
+          </div>
+          <div
+            id="chess"
+            class="board"
+            role="group"
+            aria-label="Chessboard. Use arrow keys to move and Enter or Space to select."
+          ></div>
+          <div class="player" id="active">
+            <i class="stone"></i><strong>Void 6.3.0</strong><span>White</span>
+          </div>
+        </div>
+        <section class="panel">
+          <span class="eyebrow">Round 50 · Match challenge</span>
+          <h1 class="play-title">Guess the move</h1>
+          <div class="progress" role="group" aria-label="Choose a position"></div>
+          <div class="puzzle-card" aria-live="polite">
+            <div id="count"></div>
+            <h2 id="question"></h2>
+            <p id="message"></p>
+          </div>
+          <div class="tools">
+            <button class="button outline" id="hint">Get a hint</button>
+            <button class="button outline" id="reveal">Reveal move</button>
+          </div>
+          <button class="button primary" id="advance">
+            Next position
+            <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow" /></svg>
+          </button>
+          <a class="textlink" id="continue" href="./#replay"
+            >See it in the game
+            <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#out" /></svg
+          ></a>
+          <noscript>This challenge requires JavaScript.</noscript>
+        </section>
+      </div>
+    </main>
+    <footer>
+      <div class="wrap foot">
+        <a class="brand" aria-label="Void home" href="./"
+          ><img src="assets/void.svg" alt="" width="30" height="30" />Void</a
+        >
+        <span>Chess engine by <a href="https://github.com/jyw10">jyw10</a></span>
+        <a href="./#results">Results</a>
+        <a href="./#guide">Inside Void</a>
+        <a href="https://github.com/jyw10/jyw10.github.io/issues"
+          >Issues <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#out" /></svg
+        ></a>
+      </div>
+    </footer>
+  </body>
+</html>

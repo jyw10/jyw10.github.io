@@ -1,31 +1,31 @@
-# iogii arena
+# Void chess engine
 
-A browser-only practice judge for the [iogii programming language](https://golfscript.com/iogii/), hosted on GitHub Pages.
+[Play Void](https://jyw10.github.io/play.html) · [Download Void](https://jyw10.github.io/#download) · [Guess the move](https://jyw10.github.io/challenge.html) · [Replay a game](https://jyw10.github.io/#replay)
 
-## Features
+Void is a single-threaded UCI chess engine. The web version plays locally in a Web Worker using WebAssembly. Choose a side and search level, take back moves or save a game as PGN. The replay and six challenges follow round 50 of Void 6.3.0 against 6.2.0.
 
-- Official iogii 1.2.1 Ruby/WebAssembly interpreter
-- Five built-in practice problems
-- Custom input runner and multi-case judging
-- Per-problem solution and progress persistence in `localStorage`
-- Responsive, accessible interface with no backend
+## Void 6.3.0 builds
 
-## Architecture
+The desktop builds require an x86-64-v2 processor. On Linux, run `chmod +x void-linux-x86-64-v2` after downloading. Add the executable to a chess GUI that supports UCI.
 
-`index.html` contains the judge interface. `runtime.html` is the official iogii browser interpreter, isolated in a same-origin iframe. The judge writes programs and inputs into that runtime and reads the resulting output. Third-party browser assets use immutable, version-pinned CDN URLs with integrity verification.
+| Build | SHA-256 |
+| --- | --- |
+| [Windows](downloads/6.3.0/void-windows-x86-64-v2.exe) | `3b00fb7c9fcbc6b1a99245e41036c8c04612069404fee5ccb2e4b991957cd795` |
+| [Linux](downloads/6.3.0/void-linux-x86-64-v2) | `0a1bc5150f2db67708e9a6906a338dffbb7749131953d47c814c9be98d9799d0` |
+| [WebAssembly](engine/void.wasm) | `286a8893f41c0dde3a877b49b785997e46d065e7911188bd349ab9ac7066f94c` |
 
-Because this is a static site, test cases shipped in `assets/js/app.js` are discoverable and should be treated as educational checks rather than secure competitive-programming tests.
+This repository contains the website and compiled builds. Engine source and training data are private. See the [WebAssembly runtime notices](engine/NOTICES.md).
 
-## Local preview
+## Preview locally
 
-Serve the repository over HTTP; WebAssembly will not load reliably from a `file://` URL.
+GitHub Pages serves the root of `main` directly. Run this command from the repository root with Python 3 and open [localhost](http://127.0.0.1:8000/).
 
 ```sh
-python3 -m http.server 8000
+python -m http.server 8000 --bind 127.0.0.1
 ```
 
-Then open <http://localhost:8000/>.
+## Maintenance
 
-## Credits and licensing
-
-The iogii interpreter is copyright 2024–2026 Darren Smith and redistributed under its BSD 3-Clause license. See `LICENSE.txt` and `THIRD_PARTY_NOTICES.md` for interpreter and runtime notices. This site is an independent practice interface and is not endorsed by the iogii author.
+- Keep the release badge, downloads, WebAssembly module and checksums in sync. Report only complete opening pairs in the results table.
+- `assets/game.js` stores the replay positions. `assets/legal.js` lists the legal moves before each challenge. To replace the game, verify each position with Void and update the move lists and explanations together.
+- Check replay controls, challenges and play with keyboard, touch and mouse. Test both sides, undo and PGN export before publishing.

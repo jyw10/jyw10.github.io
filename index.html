@@ -1,129 +1,353 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#11120f">
-  <meta name="description" content="A browser-based practice judge for the iogii programming language.">
-  <title>iogii arena — browser-based online judge</title>
-  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/css/app.css">
-</head>
-<body>
-  <a class="skip-link" href="#workspace">Skip to workspace</a>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Void — Chess Engine</title>
+    <meta
+      name="description"
+      content="Play Void in your browser, try six move challenges or download the single-threaded UCI chess engine for Windows and Linux."
+    />
+    <meta name="theme-color" content="#101014" />
+    <meta property="og:title" content="Void — Chess Engine" />
+    <meta
+      property="og:description"
+      content="Play Void in your browser, try six move challenges or download the single-threaded UCI chess engine for Windows and Linux."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://jyw10.github.io/" />
+    <link rel="canonical" href="https://jyw10.github.io/" />
+    <link rel="icon" href="assets/void.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="assets/site.css" />
+    <script type="module" src="assets/home.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="mast">
+      <div class="wrap top">
+        <a class="brand" href="./" aria-label="Void home"
+          ><img src="assets/void.svg" width="39" height="39" alt="" />Void</a
+        >
+        <nav aria-label="Main" class="navigation" id="nav">
+          <a href="./" aria-current="page">Overview</a>
+          <a href="play.html">Play</a>
+          <a href="challenge.html">Challenge</a>
+          <a href="#download">Download</a>
+          <a href="#guide">Inside Void</a>
+        </nav>
+        <a class="git" aria-label="Website on GitHub" href="https://github.com/jyw10/jyw10.github.io"
+          ><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#github" /></svg>GitHub
+          <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#out" /></svg
+        ></a>
+        <button
+          class="nav-toggle"
+          aria-expanded="false"
+          aria-controls="nav"
+          aria-label="Toggle navigation"
+        >
+          <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#menu" /></svg>
+        </button>
+      </div>
+    </header>
+    <main class="wrap" id="main">
+      <section class="hero" aria-labelledby="name">
+        <div class="copy">
+          <a href="#results" class="version"
+            ><span class="dot"></span> v6.3.0 <span class="sep"></span> Latest release
+            <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow" /></svg
+          ></a>
+          <h1 id="name">Void</h1>
+          <p class="lead">A chess engine built from scratch.</p>
+          <p class="intro">
+            Void searches on a single CPU thread and evaluates positions with a neural network trained on
+            its own games.
+          </p>
+          <div class="actions">
+            <a class="button primary" href="#download"
+              ><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#download" /></svg>
+              Download</a
+            >
+            <a class="button outline" href="play.html"
+              ><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#play" /></svg> Play
+              Void</a
+            >
+          </div>
+          <div class="platforms">Windows &amp; Linux <span></span> x86-64-v2 <span></span> UCI</div>
+        </div>
+        <figure class="viewer">
+          <figcaption>
+            <span class="match"
+              ><i class="stone"></i>Void 6.3.0 <em>vs</em> <i class="stone dark"></i>Void 6.2.0</span
+            ><span class="live-label">Game replay</span>
+          </figcaption>
+          <div
+            class="board"
+            id="replay"
+            role="img"
+            tabindex="0"
+            aria-label="A recorded game between Void 6.3.0 and Void 6.2.0"
+          ></div>
+          <div class="transport" role="group" aria-label="Game playback">
+            <output id="notation" aria-live="off"></output>
+            <div class="controls">
+              <button
+                class=""
+                id="start"
+                type="button"
+                title="First position"
+                aria-label="First position"
+              >
+                <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#first" /></svg></button
+              ><button class="" id="prev" type="button" title="Previous move" aria-label="Previous move">
+                <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#back" /></svg></button
+              ><button class="round" id="run" type="button" title="Play replay" aria-label="Play replay">
+                <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#play" /></svg></button
+              ><button class="reverse" id="next" type="button" title="Next move" aria-label="Next move">
+                <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#back" /></svg></button
+              ><button
+                class="reverse"
+                id="end"
+                type="button"
+                title="Last position"
+                aria-label="Last position"
+              >
+                <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#first" /></svg>
+              </button>
+            </div>
+            <button class="turn" id="turn" type="button" title="Flip board" aria-label="Flip board">
+              <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#flip" /></svg>
+            </button>
+          </div>
+          <input id="timeline" type="range" aria-label="Game position" min="0" max="1" value="0" />
+          <noscript>The game replay requires JavaScript. Download the engine below.</noscript>
+        </figure>
+      </section>
 
-  <header class="site-header">
-    <a class="brand" href="#" aria-label="iogii arena home">
-      <span class="brand-mark" aria-hidden="true">i</span>
-      <span>
-        <strong>iogii arena</strong>
-        <small>browser judge</small>
-      </span>
-    </a>
+      <section class="block" id="download">
+        <div class="heading">
+          <div>
+            <span class="eyebrow">Latest release · 6.3.0</span>
+            <h2>Download Void</h2>
+          </div>
+          <a class="textlink" href="#results"
+            >Match results
+            <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow" /></svg
+          ></a>
+        </div>
+        <p class="explain">
+          The desktop builds include the neural weights and run offline in a UCI chess interface. You can
+          also play directly in your browser.
+        </p>
+        <div class="downloads">
+          <article>
+            <a
+              download
+              class="binary"
+              href="downloads/6.3.0/void-windows-x86-64-v2.exe"
+              aria-label="Download Void 6.3.0 for Windows"
+              ><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#windows" /></svg
+              ><span><strong>Windows</strong><small>x86-64-v2 · EXE</small></span
+              ><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#download" /></svg
+            ></a>
+            <button
+              class="textlink clip"
+              data-copy="3b00fb7c9fcbc6b1a99245e41036c8c04612069404fee5ccb2e4b991957cd795"
+              aria-label="Copy SHA-256 for Windows"
+            >
+              <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#copy" /></svg>Copy SHA-256
+            </button>
+          </article>
+          <article>
+            <a
+              download
+              class="binary"
+              href="downloads/6.3.0/void-linux-x86-64-v2"
+              aria-label="Download Void 6.3.0 for Linux"
+              ><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#linux" /></svg
+              ><span><strong>Linux</strong><small>x86-64-v2 · ELF</small></span
+              ><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#download" /></svg
+            ></a>
+            <button
+              class="textlink clip"
+              data-copy="0a1bc5150f2db67708e9a6906a338dffbb7749131953d47c814c9be98d9799d0"
+              aria-label="Copy SHA-256 for Linux"
+            >
+              <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#copy" /></svg>Copy SHA-256
+            </button>
+          </article>
+          <article>
+            <a class="binary" href="play.html"
+              ><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#knight" /></svg
+              ><span><strong>Browser</strong><small>WebAssembly · Play now</small></span
+              ><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow" /></svg
+            ></a>
+            <a class="textlink" href="challenge.html"
+              >Guess the move
+              <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow" /></svg
+            ></a>
+          </article>
+        </div>
+        <div id="notice" role="status"></div>
+      </section>
 
-    <div class="runtime-chip" id="runtime-chip" data-state="loading" aria-live="polite">
-      <span class="runtime-dot" aria-hidden="true"></span>
-      <span id="runtime-label">Loading iogii 1.2.1</span>
-    </div>
-
-    <nav class="header-links" aria-label="Reference links">
-      <a href="https://golfscript.com/iogii/docs.html" target="_blank" rel="noreferrer">Docs</a>
-      <a href="https://golfscript.com/iogii/quickref.html" target="_blank" rel="noreferrer">Quick ref ↗</a>
-    </nav>
-  </header>
-
-  <main class="app-shell" id="workspace">
-    <aside class="problem-nav" aria-label="Problem set">
-      <div class="nav-heading">
+      <section class="block columns" id="results">
         <div>
-          <span class="eyebrow">Practice set</span>
-          <h1>Challenges</h1>
+          <span class="eyebrow">Release testing</span>
+          <h2>Engine progress</h2>
+          <p class="explain">
+            Each release plays its predecessor with both colors on every opening. A win scores one point
+            and a draw scores half a point.
+          </p>
+          <p class="explain">
+            The latest match ended with 296 wins, 403 draws and 245 losses for Void 6.3.0.
+          </p>
+          <a class="textlink" href="#testing"
+            >How the matches work
+            <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow" /></svg
+          ></a>
         </div>
-        <span class="progress-count" id="progress-count">0/5</span>
+        <div class="results">
+          <table>
+            <caption>
+              Paired games at 3 seconds plus 0.05 seconds per move.
+            </caption>
+            <thead>
+              <tr>
+                <th>Release</th>
+                <th>Opponent</th>
+                <th>Games</th>
+                <th>Score</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>6.3.0</td>
+                <td>6.2.0</td>
+                <td>944</td>
+                <td>52.70%</td>
+              </tr>
+              <tr>
+                <td>6.2.0</td>
+                <td>6.1.0</td>
+                <td>234</td>
+                <td>56.41%</td>
+              </tr>
+              <tr>
+                <td>6.1.0</td>
+                <td>6.0.0</td>
+                <td>1,930</td>
+                <td>51.97%</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="block columns" id="guide">
+        <div>
+          <span class="eyebrow">Under the hood</span>
+          <h2>Inside Void</h2>
+          <p class="explain">
+            Void is a single-threaded chess engine written in C++17. It speaks the Universal Chess
+            Interface (UCI), the protocol that lets chess apps send positions to an engine and ask for a
+            move.
+          </p>
+          <a class="textlink" href="challenge.html"
+            >Try six positions from the match
+            <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow" /></svg
+          ></a>
+        </div>
+        <div class="faqs">
+          <details open>
+            <summary>How do I install the engine?</summary>
+            <p>
+              Download the executable for your system. On Linux, first run
+              <code>chmod +x void-linux-x86-64-v2</code> in the download folder. Open your chess GUI’s
+              engine settings, add a UCI engine and select the downloaded file.
+            </p>
+            <p>
+              Void communicates through the Universal Chess Interface (UCI). The GUI supplies the board
+              and clocks.
+            </p>
+          </details>
+          <details>
+            <summary>How do I test it from a terminal?</summary>
+            <p>
+              Launch the executable, then enter these commands one line at a time. Wait for
+              <code>uciok</code> and <code>readyok</code> before continuing.
+            </p>
+            <pre><code>uci
+isready
+position startpos
+go depth 12</code></pre>
+            <p>
+              The last line starts a search. Look for <code>bestmove</code> in the output, then enter
+              <code>quit</code> to exit.
+            </p>
+          </details>
+          <details>
+            <summary>How does Void choose a move?</summary>
+            <p>
+              Void searches a little deeper with each pass. It tries promising moves first and stops
+              exploring a line when the opponent can force a worse outcome than a move already found.
+            </p>
+            <p>
+              At the edge of its search, Void resolves captures and checks before evaluating the
+              position. It remembers positions it has already seen so it can reuse earlier work.
+            </p>
+          </details>
+          <details>
+            <summary>What did the neural network learn?</summary>
+            <p>
+              Void learns to estimate a position’s value from its own games. Each training target
+              combines a deeper search score with the result of the game. The evaluator also considers
+              the number of pieces left on the board.
+            </p>
+            <p>
+              For version 6.3.0, training drew on 19 batches of self-play. Separate sets of whole games
+              helped select and check the new weights.
+            </p>
+          </details>
+          <details id="testing">
+            <summary>When does a change become a release?</summary>
+            <p>
+              Fastchess runs matches on Kaggle with one CPU thread and 16 MiB of hash memory per engine.
+              The engines swap colors and play each opening twice to limit the effect of the starting
+              position.
+            </p>
+            <p>
+              A sequential probability ratio test compares two hypotheses, no gain and a gain of 16 Elo,
+              with both error rates set to 5%. A change ships when the evidence reaches the upper
+              boundary. The score table includes only complete opening pairs.
+            </p>
+          </details>
+          <details>
+            <summary>Which game is on the board?</summary>
+            <p>
+              Round 50 of the 6.3.0 release test. White’s knight attacks the black queen with 17.Nc5.
+              After castling on opposite sides, the two engines race to attack each other’s king. White
+              delivers checkmate on move 48.
+            </p>
+            <a class="textlink" href="#replay"
+              >Return to the game
+              <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow" /></svg
+            ></a>
+          </details>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="wrap foot">
+        <a class="brand" aria-label="Void home" href="./"
+          ><img src="assets/void.svg" alt="" width="30" height="30" />Void</a
+        >
+        <span>Chess engine by <a href="https://github.com/jyw10">jyw10</a></span>
+        <a href="#results">Results</a>
+        <a href="#guide">Inside Void</a>
+        <a href="https://github.com/jyw10/jyw10.github.io/issues"
+          >Issues <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#out" /></svg
+        ></a>
       </div>
-
-      <div class="progress-track" aria-hidden="true"><span id="progress-bar"></span></div>
-      <div class="problem-list" id="problem-list"></div>
-
-      <div class="local-note">
-        <span aria-hidden="true">⌁</span>
-        <p><strong>Runs on your device.</strong> Code and progress stay in this browser.</p>
-      </div>
-    </aside>
-
-    <section class="challenge-pane" aria-live="polite">
-      <div class="challenge-meta">
-        <span class="problem-number" id="problem-number">01</span>
-        <span class="difficulty" id="difficulty">Warm-up</span>
-        <span class="points" id="points">100 pts</span>
-      </div>
-
-      <h2 id="problem-title">Hello, iogii!</h2>
-      <p class="problem-lede" id="problem-lede"></p>
-      <div class="problem-copy" id="problem-copy"></div>
-
-      <div class="sample-grid" aria-label="Sample input and output">
-        <div class="sample-card">
-          <div class="sample-label">Sample input</div>
-          <pre id="sample-input"></pre>
-        </div>
-        <div class="sample-card">
-          <div class="sample-label">Expected output</div>
-          <pre id="sample-output"></pre>
-        </div>
-      </div>
-    </section>
-
-    <section class="editor-pane" aria-label="Code workspace">
-      <div class="editor-toolbar">
-        <div class="file-tab"><span class="file-dot" aria-hidden="true"></span>solution.iog</div>
-        <div class="editor-tools">
-          <span id="byte-count">0 bytes</span>
-          <button class="text-button" id="reset-button" type="button">Reset</button>
-        </div>
-      </div>
-
-      <div class="editor-wrap">
-        <label class="sr-only" for="code-editor">Iogii solution</label>
-        <textarea id="code-editor" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
-      </div>
-
-      <div class="console-panel">
-        <div class="console-tabs" role="tablist" aria-label="Console views">
-          <button class="console-tab is-active" id="input-tab" type="button" role="tab" aria-selected="true">Custom input</button>
-          <button class="console-tab" id="output-tab" type="button" role="tab" aria-selected="false">Output</button>
-          <button class="console-tab" id="results-tab" type="button" role="tab" aria-selected="false">Judge results</button>
-        </div>
-
-        <div class="console-view" id="input-view" role="tabpanel">
-          <label class="sr-only" for="custom-input">Custom input</label>
-          <textarea id="custom-input" spellcheck="false" placeholder="Input is auto-parsed by iogii…"></textarea>
-        </div>
-        <div class="console-view" id="output-view" role="tabpanel" hidden>
-          <pre id="custom-output" tabindex="0">Run your solution to see output.</pre>
-        </div>
-        <div class="console-view" id="results-view" role="tabpanel" hidden>
-          <div id="judge-results" class="judge-results"><p>No submission yet.</p></div>
-        </div>
-      </div>
-
-      <div class="action-bar">
-        <span class="shortcut-hint"><kbd>Ctrl</kbd><span>+</span><kbd>Enter</kbd> to submit</span>
-        <div class="action-buttons">
-          <button class="secondary-button" id="run-button" type="button"><span aria-hidden="true">▶</span> Run custom</button>
-          <button class="primary-button" id="submit-button" type="button">Submit solution <span aria-hidden="true">→</span></button>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <p>Practice judge by <a href="https://github.com/jyw10">jyw10</a>. Powered by the BSD-licensed <a href="https://golfscript.com/iogii/" target="_blank" rel="noreferrer">iogii 1.2.1</a> interpreter by Darren Smith.</p>
-    <p>Client-side judge · Tests are educational, not tamper-proof · <a href="THIRD_PARTY_NOTICES.md">Notices</a></p>
-  </footer>
-
-  <iframe id="iogii-runtime" src="runtime.html" title="Iogii WebAssembly runtime" tabindex="-1" aria-hidden="true"></iframe>
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="assets/js/app.js" defer></script>
-</body>
+    </footer>
+  </body>
 </html>
