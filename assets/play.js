@@ -108,7 +108,7 @@ function draw() {
       '<i class="stone ' +
       (c === 'b' ? 'dark' : '') +
       '"></i><strong>' +
-      (mine ? 'You' : 'Void 6.7.0') +
+      (mine ? 'You' : 'Void 7.0.0') +
       '</strong><span>' +
       (mine ? names[c] : budgets[nodes]) +
       '</span>'
@@ -277,7 +277,7 @@ el('undo').onclick = () => {
   request(moves)
 }
 el('save').onclick = () => {
-  const bot = 'Void 6.7.0',
+  const bot = 'Void 7.0.0',
     score = result()
   const tags = {
     Event: 'Browser game',
