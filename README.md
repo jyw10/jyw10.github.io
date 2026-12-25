@@ -4,15 +4,15 @@
 
 Void is a single-threaded UCI chess engine. The web version plays locally in a Web Worker using WebAssembly. Choose a side and search level, take back moves or save a game as PGN. The replay and six challenges follow round 50 of Void 6.3.0 against 6.2.0.
 
-## Void 7.2.0 builds
+## Void 7.3.0 builds
 
 The desktop builds require an x86-64-v2 processor. On Linux, run `chmod +x void-linux-x86-64-v2` after downloading. Add the executable to a chess GUI that supports UCI.
 
 | Build | SHA-256 |
 | --- | --- |
-| [Windows](downloads/7.2.0/void-windows-x86-64-v2.exe) | `b9e19543aca7a2fc4aa867ebd46d838a90c73f90d05f36ea75e11d48299ffb09` |
-| [Linux](downloads/7.2.0/void-linux-x86-64-v2) | `25033571951f594f9ea033e15cbbc5f46be8acae55af09484caa77eda1b4d13e` |
-| [WebAssembly](engine/void.wasm) | `375f2071329cac67d348186f09e20279af2381bbc671259a430f00cd3e794bda` |
+| [Windows](downloads/7.3.0/void-windows-x86-64-v2.exe) | `3e5f842e0a15383aa1959d40bcf132c2223090f953faf96704c44acc09b7adbb` |
+| [Linux](downloads/7.3.0/void-linux-x86-64-v2) | `c073be093996b98b94f9fa11e6510897eca85bc76fb59a77eecfa3661a18cd53` |
+| [WebAssembly](engine/void.wasm) | `e65ebe87e8bd65f7aa98a0356648ce26dc2bf76ab4e386c8743434c21085dd09` |
 
 This repository contains the website and compiled builds. Engine source and training data are private. See the [WebAssembly runtime notices](engine/NOTICES.md).
 

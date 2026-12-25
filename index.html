@@ -53,7 +53,7 @@
       <section class="hero" aria-labelledby="name">
         <div class="copy">
           <a href="#results" class="version"
-            ><span class="dot"></span> v7.2.0 <span class="sep"></span> Latest release
+            ><span class="dot"></span> v7.3.0 <span class="sep"></span> Latest release
             <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow" /></svg
           ></a>
           <h1 id="name">Void</h1>
@@ -126,7 +126,7 @@
       <section class="block" id="download">
         <div class="heading">
           <div>
-            <span class="eyebrow">Latest release · 7.2.0</span>
+            <span class="eyebrow">Latest release · 7.3.0</span>
             <h2>Download Void</h2>
           </div>
           <a class="textlink" href="#results"
@@ -143,15 +143,15 @@
             <a
               download
               class="binary"
-              href="downloads/7.2.0/void-windows-x86-64-v2.exe"
-              aria-label="Download Void 7.2.0 for Windows"
+              href="downloads/7.3.0/void-windows-x86-64-v2.exe"
+              aria-label="Download Void 7.3.0 for Windows"
               ><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#windows" /></svg
               ><span><strong>Windows</strong><small>x86-64-v2 · EXE</small></span
               ><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#download" /></svg
             ></a>
             <button
               class="textlink clip"
-              data-copy="b9e19543aca7a2fc4aa867ebd46d838a90c73f90d05f36ea75e11d48299ffb09"
+              data-copy="3e5f842e0a15383aa1959d40bcf132c2223090f953faf96704c44acc09b7adbb"
               aria-label="Copy SHA-256 for Windows"
             >
               <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#copy" /></svg>Copy SHA-256
@@ -161,15 +161,15 @@
             <a
               download
               class="binary"
-              href="downloads/7.2.0/void-linux-x86-64-v2"
-              aria-label="Download Void 7.2.0 for Linux"
+              href="downloads/7.3.0/void-linux-x86-64-v2"
+              aria-label="Download Void 7.3.0 for Linux"
               ><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#linux" /></svg
               ><span><strong>Linux</strong><small>x86-64-v2 · ELF</small></span
               ><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#download" /></svg
             ></a>
             <button
               class="textlink clip"
-              data-copy="25033571951f594f9ea033e15cbbc5f46be8acae55af09484caa77eda1b4d13e"
+              data-copy="c073be093996b98b94f9fa11e6510897eca85bc76fb59a77eecfa3661a18cd53"
               aria-label="Copy SHA-256 for Linux"
             >
               <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#copy" /></svg>Copy SHA-256
@@ -199,8 +199,8 @@
             and a draw scores half a point.
           </p>
           <p class="explain">
-            Void 7.2.0 uses replies that worked in earlier searches to order quiet moves.
-            Against 7.1.0 it won 309 games, drew 549 and lost 254.
+            Void 7.3.0 checks whether a strong capture can rule out a line with a shorter search.
+            Against 7.2.0 it won 74 games, drew 120 and lost 44.
           </p>
           <a class="textlink" href="#testing"
             >How the matches work
@@ -221,6 +221,12 @@
               </tr>
             </thead>
             <tbody>
+              <tr>
+                <td>7.3.0</td>
+                <td>7.2.0</td>
+                <td>238</td>
+                <td>56.30%</td>
+              </tr>
               <tr>
                 <td>7.2.0</td>
                 <td>7.1.0</td>
@@ -347,7 +353,7 @@ go depth 12</code></pre>
               the number of pieces left on the board.
             </p>
             <p>
-              Void 7.2.0 uses the same network as 7.1.0, trained on 6,961,594 positions from its own games. Separate
+              Void 7.3.0 uses the same network as 7.2.0, trained on 6,961,594 positions from its own games. Separate
               sets of whole games helped select and check the new weights.
             </p>
           </details>
@@ -367,6 +373,7 @@ go depth 12</code></pre>
               fell just short of the win criterion.
             </p>
             <p>The result for Void 7.2.0 against Stash v36.0 is pending.</p>
+            <p>Void 7.3.0 has no verified result against Stash v36.0 yet.</p>
           </details>
           <details id="testing">
             <summary>When does a change become a release?</summary>
